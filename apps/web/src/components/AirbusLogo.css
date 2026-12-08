@@ -1,0 +1,15 @@
+.airbus-logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--awp-blue-light);
+}
+
+.airbus-logo__svg {
+  height: 1.75rem;
+  width: auto;
+}
+
+.airbus-logo--mark .airbus-logo__svg {
+  height: 2rem;
+  width: 2rem;
+}

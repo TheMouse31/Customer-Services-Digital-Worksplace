@@ -1,0 +1,32 @@
+dn: ou=users,dc=airbus,dc=local
+objectClass: organizationalUnit
+ou: users
+
+dn: ou=groups,dc=airbus,dc=local
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=jdoe,ou=users,dc=airbus,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Jane Doe
+sn: Doe
+uid: jdoe
+uidNumber: 10001
+gidNumber: 10001
+homeDirectory: /home/jdoe
+loginShell: /bin/bash
+userPassword: password
+mail: jane.doe@airbus.local
+displayName: Jane Doe
+
+dn: cn=workplace-users,ou=groups,dc=airbus,dc=local
+objectClass: groupOfNames
+cn: workplace-users
+member: uid=jdoe,ou=users,dc=airbus,dc=local
+
+dn: cn=sim-viewers,ou=groups,dc=airbus,dc=local
+objectClass: groupOfNames
+cn: sim-viewers
+member: uid=jdoe,ou=users,dc=airbus,dc=local

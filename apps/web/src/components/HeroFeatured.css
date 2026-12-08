@@ -1,0 +1,123 @@
+.hero {
+  position: relative;
+  margin: 0 1.5rem 1.75rem;
+  min-height: min(52vh, 420px);
+  border-radius: var(--awp-radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 2.25rem 2.5rem;
+  color: white;
+  isolation: isolate;
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--awp-bg-hero);
+  z-index: -2;
+}
+
+.hero__backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(0, 163, 224, 0.35), transparent 40%),
+    linear-gradient(90deg, rgba(0, 16, 48, 0.55), transparent 55%);
+  z-index: -1;
+}
+
+.hero__eyebrow {
+  margin: 0 0 0.65rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, white 80%, var(--awp-blue-light));
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--awp-font-display);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  max-width: 14ch;
+}
+
+.hero__desc {
+  margin: 0.9rem 0 0;
+  max-width: 42ch;
+  color: color-mix(in srgb, white 82%, transparent);
+  font-size: 1.02rem;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.2rem;
+  background: var(--awp-blue-light);
+  color: #001433;
+  font-weight: 650;
+  border-radius: var(--awp-radius-sm);
+}
+
+.hero__cta:hover {
+  filter: brightness(1.05);
+}
+
+.hero__visual {
+  justify-self: end;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.2), transparent 45%),
+    color-mix(in srgb, white 8%, transparent);
+  border: 1px solid color-mix(in srgb, white 20%, transparent);
+}
+
+.hero__logo {
+  width: 48%;
+  height: 48%;
+  object-fit: contain;
+}
+
+.hero__mark {
+  font-family: var(--awp-font-display);
+  font-size: 5rem;
+  font-weight: 700;
+  color: white;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 1.75rem 1.35rem 2rem;
+    min-height: auto;
+  }
+
+  .hero__visual {
+    width: 160px;
+    justify-self: start;
+    order: -1;
+  }
+
+  .hero__title {
+    max-width: none;
+  }
+}

@@ -1,0 +1,78 @@
+:root {
+  /* Airbus brand tokens — replace logo/font assets with official ones when available */
+  --awp-blue: #00205b;
+  --awp-blue-light: #00a3e0;
+  --awp-blue-mid: #003d8f;
+  --awp-white: #ffffff;
+  --awp-gray-50: #f5f7fa;
+  --awp-gray-100: #e8edf3;
+  --awp-gray-200: #d0d8e3;
+  --awp-gray-400: #8a97a8;
+  --awp-gray-600: #4a5568;
+  --awp-gray-800: #1f2937;
+  --awp-success: #1b7f4a;
+  --awp-warning: #b86e00;
+  --awp-danger: #b42318;
+  --awp-beta: #0b6e99;
+
+  --awp-font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --awp-font-display: "IBM Plex Serif", "Georgia", serif;
+
+  --awp-radius-sm: 6px;
+  --awp-radius-md: 10px;
+  --awp-radius-lg: 16px;
+  --awp-shadow: 0 12px 40px rgba(0, 32, 91, 0.18);
+
+  --awp-bg: var(--awp-gray-50);
+  --awp-bg-elevated: var(--awp-white);
+  --awp-bg-hero: linear-gradient(
+    135deg,
+    #001a4a 0%,
+    var(--awp-blue) 42%,
+    #003d8f 70%,
+    #005a9e 100%
+  );
+  --awp-text: var(--awp-blue);
+  --awp-text-muted: var(--awp-gray-600);
+  --awp-border: var(--awp-gray-200);
+  --awp-card-bg: var(--awp-white);
+  --awp-rail-fade: linear-gradient(90deg, var(--awp-gray-50), transparent);
+  --awp-input-bg: var(--awp-white);
+  --awp-focus: var(--awp-blue-light);
+  --awp-nav-bg: rgba(255, 255, 255, 0.92);
+  --awp-overlay: rgba(0, 32, 91, 0.55);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --awp-bg: #0b1220;
+  --awp-bg-elevated: #121a2b;
+  --awp-bg-hero: linear-gradient(
+    135deg,
+    #020814 0%,
+    #001433 40%,
+    #00205b 75%,
+    #003d7a 100%
+  );
+  --awp-text: #e8eef8;
+  --awp-text-muted: #9aa8bc;
+  --awp-border: #243148;
+  --awp-card-bg: #152033;
+  --awp-rail-fade: linear-gradient(90deg, #0b1220, transparent);
+  --awp-input-bg: #152033;
+  --awp-nav-bg: rgba(11, 18, 32, 0.92);
+  --awp-overlay: rgba(2, 8, 20, 0.65);
+  --awp-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --awp-motion: 0;
+  }
+}
+
+:root {
+  --awp-motion: 1;
+}

@@ -1,0 +1,18 @@
+# Manifeste Workplace — une application = un dépôt GitHub
+# Ajoutez le topic GitHub `airbus-workplace` sur ce dépôt pour la découverte automatique.
+
+name: My SIM Application
+description: >
+  Courte description orientée métier de l'application exposée dans le
+  catalogue Airbus Workplace.
+department: Customer Services
+subDepartment: SIM
+tags:
+  - example
+  - sim
+url: https://my-app.example.airbus.corp
+owner: sim-platform-team
+logo: assets/logo.svg
+screenshots:
+  - assets/screenshot-1.png
+status: active # active | beta | deprecated | maintenance
