@@ -1,5 +1,6 @@
 .app-card {
-  flex: 0 0 240px;
+  position: relative;
+  flex: 0 0 260px;
   display: flex;
   flex-direction: column;
   background: var(--awp-card-bg);
@@ -8,48 +9,96 @@
   overflow: hidden;
   color: inherit;
   scroll-snap-align: start;
-  transform-style: preserve-3d;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
   will-change: transform;
-  box-shadow: 0 1px 0 rgba(0, 32, 91, 0.04);
+  isolation: isolate;
 }
 
-.app-card:hover,
-.app-card:focus-visible {
-  border-color: color-mix(in srgb, var(--awp-blue-light) 55%, var(--awp-border));
-  box-shadow: var(--awp-shadow);
+.app-card--expanded {
+  border-color: rgba(0, 163, 224, 0.55);
+  box-shadow:
+    var(--awp-glow),
+    0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.app-card__spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.app-card:hover .app-card__spotlight {
+  opacity: 1;
 }
 
 .app-card__media {
-  height: 112px;
-  background:
-    radial-gradient(
-      circle at 20% 20%,
-      color-mix(in srgb, var(--awp-blue-light) 35%, transparent),
-      transparent 55%
-    ),
-    linear-gradient(160deg, var(--awp-blue) 0%, var(--awp-blue-mid) 100%);
+  position: relative;
+  height: 128px;
   display: grid;
   place-items: center;
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(0, 163, 224, 0.35),
+      transparent 55%
+    ),
+    linear-gradient(155deg, #001433 0%, #00205b 55%, #003d8f 100%);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.app-card__orb {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 163, 224, 0.35),
+    transparent 70%
+  );
+  filter: blur(8px);
+  animation: orb-pulse calc(4.5s * var(--awp-motion, 1) + 0.01s) ease-in-out
+    infinite;
 }
 
 .app-card__logo {
-  width: 64px;
-  height: 64px;
+  position: relative;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(0, 163, 224, 0.45));
+  z-index: 1;
 }
 
 .app-card__fallback {
+  position: relative;
+  z-index: 1;
   font-family: var(--awp-font-display);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: white;
   letter-spacing: 0.04em;
+  text-shadow: 0 0 20px rgba(0, 163, 224, 0.5);
 }
 
 .app-card__body {
-  padding: 0.85rem 0.95rem 1rem;
+  position: relative;
+  z-index: 2;
+  padding: 0.95rem 1rem 1.1rem;
   display: grid;
   gap: 0.4rem;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(0, 0, 0, 0.12) 40%,
+    rgba(0, 0, 0, 0.28)
+  );
 }
 
 .app-card__meta {
@@ -69,9 +118,9 @@
 
 .app-card__title {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .app-card__desc {
@@ -83,6 +132,12 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 2.55em;
+  transition: -webkit-line-clamp 0.2s ease;
+}
+
+.app-card--expanded .app-card__desc {
+  -webkit-line-clamp: 4;
+  min-height: 0;
 }
 
 .app-card__tags {
@@ -97,13 +152,32 @@
 .app-card__tags li {
   font-size: 0.72rem;
   color: var(--awp-blue-light);
-  border: 1px solid color-mix(in srgb, var(--awp-blue-light) 35%, transparent);
-  border-radius: 4px;
-  padding: 0.1rem 0.4rem;
+  border: 1px solid rgba(0, 163, 224, 0.35);
+  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+  background: rgba(0, 163, 224, 0.08);
+}
+
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
 }
 
 @media (max-width: 640px) {
   .app-card {
     flex-basis: 78vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card__orb {
+    animation: none;
   }
 }

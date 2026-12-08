@@ -1,30 +1,58 @@
 :root {
-  /* Airbus brand tokens — replace logo/font assets with official ones when available */
+  /* Airbus brand */
   --awp-blue: #00205b;
   --awp-blue-light: #00a3e0;
   --awp-blue-mid: #003d8f;
+  --awp-blue-glow: rgba(0, 163, 224, 0.55);
   --awp-white: #ffffff;
-  --awp-gray-50: #f5f7fa;
-  --awp-gray-100: #e8edf3;
-  --awp-gray-200: #d0d8e3;
-  --awp-gray-400: #8a97a8;
-  --awp-gray-600: #4a5568;
-  --awp-gray-800: #1f2937;
-  --awp-success: #1b7f4a;
-  --awp-warning: #b86e00;
-  --awp-danger: #b42318;
-  --awp-beta: #0b6e99;
+  --awp-success: #3dd68c;
+  --awp-warning: #f5a524;
+  --awp-danger: #f31260;
+  --awp-beta: #00a3e0;
 
   --awp-font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
   --awp-font-display: "IBM Plex Serif", "Georgia", serif;
 
-  --awp-radius-sm: 6px;
-  --awp-radius-md: 10px;
-  --awp-radius-lg: 16px;
-  --awp-shadow: 0 12px 40px rgba(0, 32, 91, 0.18);
+  --awp-radius-sm: 8px;
+  --awp-radius-md: 14px;
+  --awp-radius-lg: 22px;
+  --awp-radius-xl: 28px;
 
-  --awp-bg: var(--awp-gray-50);
-  --awp-bg-elevated: var(--awp-white);
+  --awp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --awp-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Dark-first palette */
+  --awp-bg: #030712;
+  --awp-bg-elevated: rgba(12, 22, 42, 0.72);
+  --awp-bg-glass: rgba(255, 255, 255, 0.06);
+  --awp-bg-glass-strong: rgba(255, 255, 255, 0.1);
+  --awp-bg-hero: linear-gradient(
+    135deg,
+    #01040c 0%,
+    #001433 35%,
+    #00205b 68%,
+    #003d8f 100%
+  );
+  --awp-text: #eef4ff;
+  --awp-text-muted: #8fa0b8;
+  --awp-border: rgba(0, 163, 224, 0.18);
+  --awp-card-bg: rgba(10, 20, 40, 0.65);
+  --awp-input-bg: rgba(8, 16, 32, 0.85);
+  --awp-focus: var(--awp-blue-light);
+  --awp-nav-bg: rgba(3, 7, 18, 0.55);
+  --awp-overlay: rgba(1, 4, 12, 0.7);
+  --awp-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  --awp-glow: 0 0 40px rgba(0, 163, 224, 0.35);
+  --awp-cursor-color: rgba(0, 163, 224, 0.85);
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --awp-bg: #f3f6fb;
+  --awp-bg-elevated: rgba(255, 255, 255, 0.78);
+  --awp-bg-glass: rgba(255, 255, 255, 0.55);
+  --awp-bg-glass-strong: rgba(255, 255, 255, 0.82);
   --awp-bg-hero: linear-gradient(
     135deg,
     #001a4a 0%,
@@ -32,47 +60,28 @@
     #003d8f 70%,
     #005a9e 100%
   );
-  --awp-text: var(--awp-blue);
-  --awp-text-muted: var(--awp-gray-600);
-  --awp-border: var(--awp-gray-200);
-  --awp-card-bg: var(--awp-white);
-  --awp-rail-fade: linear-gradient(90deg, var(--awp-gray-50), transparent);
-  --awp-input-bg: var(--awp-white);
-  --awp-focus: var(--awp-blue-light);
-  --awp-nav-bg: rgba(255, 255, 255, 0.92);
-  --awp-overlay: rgba(0, 32, 91, 0.55);
-
+  --awp-text: #00205b;
+  --awp-text-muted: #4a5568;
+  --awp-border: rgba(0, 32, 91, 0.12);
+  --awp-card-bg: rgba(255, 255, 255, 0.72);
+  --awp-input-bg: rgba(255, 255, 255, 0.9);
+  --awp-nav-bg: rgba(255, 255, 255, 0.65);
+  --awp-overlay: rgba(0, 32, 91, 0.45);
+  --awp-shadow: 0 20px 60px rgba(0, 32, 91, 0.18);
+  --awp-glow: 0 0 36px rgba(0, 163, 224, 0.28);
+  --awp-cursor-color: rgba(0, 32, 91, 0.55);
+  --awp-success: #1b7f4a;
+  --awp-warning: #b86e00;
+  --awp-danger: #b42318;
   color-scheme: light;
 }
 
-[data-theme="dark"] {
-  --awp-bg: #0b1220;
-  --awp-bg-elevated: #121a2b;
-  --awp-bg-hero: linear-gradient(
-    135deg,
-    #020814 0%,
-    #001433 40%,
-    #00205b 75%,
-    #003d7a 100%
-  );
-  --awp-text: #e8eef8;
-  --awp-text-muted: #9aa8bc;
-  --awp-border: #243148;
-  --awp-card-bg: #152033;
-  --awp-rail-fade: linear-gradient(90deg, #0b1220, transparent);
-  --awp-input-bg: #152033;
-  --awp-nav-bg: rgba(11, 18, 32, 0.92);
-  --awp-overlay: rgba(2, 8, 20, 0.65);
-  --awp-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
-  color-scheme: dark;
+:root {
+  --awp-motion: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --awp-motion: 0;
   }
-}
-
-:root {
-  --awp-motion: 1;
 }

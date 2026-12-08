@@ -23,10 +23,18 @@ export function App() {
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
-        initial={reduced ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={reduced ? undefined : { opacity: 0 }}
-        transition={{ duration: reduced ? 0 : 0.25 }}
+        initial={
+          reduced
+            ? false
+            : { opacity: 0, y: 18, filter: "blur(8px)", scale: 0.985 }
+        }
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
+        exit={
+          reduced
+            ? undefined
+            : { opacity: 0, y: -12, filter: "blur(6px)", scale: 0.99 }
+        }
+        transition={{ duration: reduced ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
         <Routes location={location}>
           <Route path="/login" element={<LoginPage />} />

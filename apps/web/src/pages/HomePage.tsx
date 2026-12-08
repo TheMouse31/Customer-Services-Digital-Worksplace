@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import type { CatalogApp } from "@airbus-workplace/shared";
 import { fetchCatalog } from "../api/client";
+import { AtmosphereBackground } from "../components/AtmosphereBackground";
+import { GlowCursor } from "../components/GlowCursor";
 import { TopNav } from "../components/TopNav";
 import { FiltersBar } from "../components/FiltersBar";
 import { HeroFeatured } from "../components/HeroFeatured";
 import { AppRail } from "../components/AppRail";
 import { CatalogSkeleton } from "../components/Skeleton";
+import { AnimatedCounter } from "../components/AnimatedCounter";
 import {
   filterApps,
   filtersToSearchParams,
@@ -61,60 +64,65 @@ export function HomePage() {
 
   return (
     <div className="page-shell home-page">
+      <AtmosphereBackground />
+      <GlowCursor />
       <a className="skip-link" href="#main">
         Aller au contenu
       </a>
       <TopNav />
-      <main id="main">
-        <AnimatePresence mode="wait">
-          {loading ? (
-            <motion.div
-              key="skeleton"
-              initial={reduced ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              <CatalogSkeleton />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="content"
-              initial={reduced ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduced ? 0 : 0.35 }}
-            >
-              {error && (
-                <p className="home-page__error" role="alert">
-                  {error}
-                </p>
-              )}
-              {featured && <HeroFeatured app={featured} />}
-              <FiltersBar
-                apps={apps}
-                filters={filters}
-                onChange={updateFilters}
-              />
-              <p className="home-page__count" data-testid="result-count">
-                {filtered.length} application{filtered.length > 1 ? "s" : ""}
-              </p>
-              <div className="home-page__rails">
-                {rails.length === 0 ? (
-                  <p className="home-page__empty">
-                    Aucune application ne correspond à ces filtres.
+      <main id="main" className="home-page__main">
+        <LayoutGroup>
+          <AnimatePresence mode="wait">
+            {loading ? (
+              <motion.div
+                key="skeleton"
+                initial={reduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              >
+                <CatalogSkeleton />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="content"
+                initial={reduced ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduced ? 0 : 0.4 }}
+              >
+                {error && (
+                  <p className="home-page__error" role="alert">
+                    {error}
                   </p>
-                ) : (
-                  rails.map((rail) => (
-                    <AppRail
-                      key={rail.subDepartment}
-                      title={rail.subDepartment}
-                      apps={rail.apps}
-                    />
-                  ))
                 )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                {featured && <HeroFeatured app={featured} />}
+                <FiltersBar
+                  apps={apps}
+                  filters={filters}
+                  onChange={updateFilters}
+                />
+                <p className="home-page__count" data-testid="result-count">
+                  <AnimatedCounter value={filtered.length} /> application
+                  {filtered.length > 1 ? "s" : ""}
+                </p>
+                <div className="home-page__rails">
+                  {rails.length === 0 ? (
+                    <p className="home-page__empty">
+                      Aucune application ne correspond à ces filtres.
+                    </p>
+                  ) : (
+                    rails.map((rail) => (
+                      <AppRail
+                        key={rail.subDepartment}
+                        title={rail.subDepartment}
+                        apps={rail.apps}
+                      />
+                    ))
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </LayoutGroup>
       </main>
     </div>
   );

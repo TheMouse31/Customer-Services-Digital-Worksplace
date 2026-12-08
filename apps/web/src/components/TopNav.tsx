@@ -1,13 +1,21 @@
+import { motion } from "framer-motion";
 import { AirbusLogo } from "./AirbusLogo";
 import { ThemeToggle } from "./ThemeToggle";
 import { useAuth } from "../auth/AuthContext";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import "./TopNav.css";
 
 export function TopNav() {
   const { user, logout } = useAuth();
+  const reduced = usePrefersReducedMotion();
 
   return (
-    <header className="topnav">
+    <motion.header
+      className="topnav glass"
+      initial={reduced ? false : { y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: reduced ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="topnav__brand">
         <AirbusLogo />
         <div className="topnav__titles">
@@ -26,11 +34,16 @@ export function TopNav() {
         )}
         <ThemeToggle />
         {user && (
-          <button type="button" className="topnav__logout" onClick={() => void logout()}>
+          <button
+            type="button"
+            className="topnav__logout"
+            onClick={() => void logout()}
+            data-cursor-hover
+          >
             Déconnexion
           </button>
         )}
       </div>
-    </header>
+    </motion.header>
   );
 }

@@ -1,40 +1,84 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { CatalogApp } from "@airbus-workplace/shared";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { LetterReveal } from "./LetterReveal";
+import { MagneticButton } from "./MagneticButton";
 import { StatusBadge } from "./StatusBadge";
 import "./HeroFeatured.css";
 
 export function HeroFeatured({ app }: { app: CatalogApp }) {
   const reduced = usePrefersReducedMotion();
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const smx = useSpring(mx, { stiffness: 80, damping: 20 });
+  const smy = useSpring(my, { stiffness: 80, damping: 20 });
+  const layerX = useTransform(smx, [0, 1], [-18, 18]);
+  const layerY = useTransform(smy, [0, 1], [-12, 12]);
+  const visualX = useTransform(smx, [0, 1], [22, -22]);
+  const visualY = useTransform(smy, [0, 1], [14, -14]);
 
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section
+      className="hero"
+      aria-labelledby="hero-title"
+      onMouseMove={(e) => {
+        if (reduced) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        mx.set((e.clientX - rect.left) / rect.width);
+        my.set((e.clientY - rect.top) / rect.height);
+      }}
+    >
       <div className="hero__backdrop" aria-hidden="true" />
       <motion.div
+        className="hero__mesh"
+        aria-hidden="true"
+        style={reduced ? undefined : { x: layerX, y: layerY }}
+      />
+
+      <motion.div
         className="hero__content"
-        initial={reduced ? false : { opacity: 0, y: 24 }}
+        initial={reduced ? false : { opacity: 0, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduced ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: reduced ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
       >
         <p className="hero__eyebrow">À la une · {app.subDepartment}</p>
-        <h1 id="hero-title" className="hero__title">
-          {app.name}
-        </h1>
-        <p className="hero__desc">{app.description}</p>
-        <div className="hero__actions">
-          <a className="hero__cta" href={app.url} target="_blank" rel="noopener noreferrer">
+        <LetterReveal
+          id="hero-title"
+          text={app.name}
+          className="hero__title neon-text"
+          as="h1"
+        />
+        <motion.p
+          className="hero__desc"
+          initial={reduced ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: reduced ? 0 : 0.45, duration: reduced ? 0 : 0.5 }}
+        >
+          {app.description}
+        </motion.p>
+        <motion.div
+          className="hero__actions"
+          initial={reduced ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: reduced ? 0 : 0.6, duration: reduced ? 0 : 0.45 }}
+        >
+          <MagneticButton as="a" href={app.url} className="hero__cta">
             Lancer l'application
-          </a>
+          </MagneticButton>
           <StatusBadge status={app.status} />
-        </div>
+        </motion.div>
       </motion.div>
+
       <motion.div
         className="hero__visual"
         aria-hidden="true"
-        initial={reduced ? false : { opacity: 0, scale: 0.96 }}
+        style={reduced ? undefined : { x: visualX, y: visualY }}
+        initial={reduced ? false : { opacity: 0, scale: 0.88 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : 0.08 }}
+        transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.1 }}
       >
+        <div className="hero__ring hero__ring--a" />
+        <div className="hero__ring hero__ring--b" />
         {app.logo ? (
           <img src={app.logo} alt="" className="hero__logo" />
         ) : (
