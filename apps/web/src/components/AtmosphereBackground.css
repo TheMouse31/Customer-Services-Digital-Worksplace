@@ -4,12 +4,13 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 .atmosphere__aurora {
   position: absolute;
-  width: 55vmax;
-  height: 55vmax;
+  width: min(55vmax, 900px);
+  height: min(55vmax, 900px);
   border-radius: 50%;
   filter: blur(80px);
   opacity: 0.55;
@@ -55,6 +56,17 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
+}
+
+.atmosphere--lite .atmosphere__aurora {
+  opacity: 0.35;
+  filter: blur(60px);
+  animation: none;
+}
+
+.atmosphere--lite .atmosphere__grain {
+  opacity: 0.05;
 }
 
 @keyframes aurora-drift {

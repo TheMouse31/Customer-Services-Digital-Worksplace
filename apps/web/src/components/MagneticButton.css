@@ -8,6 +8,7 @@
   border: 0;
   border-radius: var(--awp-radius-sm);
   padding: 0.8rem 1.25rem;
+  min-height: 44px;
   background: linear-gradient(135deg, #00a3e0, #0080b8);
   color: #001433;
   font-weight: 700;
@@ -18,6 +19,13 @@
     0 10px 30px rgba(0, 163, 224, 0.35),
     var(--awp-glow);
   will-change: transform;
+  touch-action: manipulation;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .magnetic-btn__shine {
+    display: none;
+  }
 }
 
 .magnetic-btn:hover {

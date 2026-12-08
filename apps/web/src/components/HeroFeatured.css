@@ -1,6 +1,7 @@
 .hero {
   position: relative;
-  margin: 0.5rem 1.25rem 1.75rem;
+  margin: 0.5rem max(1rem, env(safe-area-inset-right)) 1.75rem
+    max(1rem, env(safe-area-inset-left));
   min-height: min(72vh, 560px);
   border-radius: var(--awp-radius-xl);
   overflow: hidden;
@@ -15,6 +16,7 @@
   box-shadow:
     var(--awp-glow),
     0 40px 100px rgba(0, 0, 0, 0.45);
+  contain: paint;
 }
 
 .hero__backdrop {
@@ -140,18 +142,30 @@
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: 1fr;
-    padding: 1.75rem 1.35rem 2rem;
+    padding: 1.5rem 1.15rem 1.75rem;
     min-height: auto;
   }
 
   .hero__visual {
-    width: 180px;
+    width: min(160px, 42vw);
     justify-self: start;
     order: -1;
   }
 
   .hero__title {
     max-width: none;
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+  }
+
+  .hero__mesh {
+    inset: 0;
+    transform: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hero__mesh {
+    transform: none !important;
   }
 }
 

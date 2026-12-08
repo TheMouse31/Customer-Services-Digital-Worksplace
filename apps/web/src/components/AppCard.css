@@ -140,6 +140,17 @@
   min-height: 0;
 }
 
+@media (hover: none), (pointer: coarse) {
+  .app-card__desc {
+    -webkit-line-clamp: 3;
+  }
+
+  .app-card:active {
+    border-color: rgba(0, 163, 224, 0.55);
+    box-shadow: var(--awp-glow);
+  }
+}
+
 .app-card__tags {
   list-style: none;
   display: flex;
@@ -172,7 +183,7 @@
 
 @media (max-width: 640px) {
   .app-card {
-    flex-basis: 78vw;
+    flex: 0 0 min(260px, 78vw);
   }
 }
 

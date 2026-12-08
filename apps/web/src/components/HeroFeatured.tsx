@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { CatalogApp } from "@airbus-workplace/shared";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { usePointerModality } from "../hooks/usePointerModality";
 import { LetterReveal } from "./LetterReveal";
 import { MagneticButton } from "./MagneticButton";
 import { StatusBadge } from "./StatusBadge";
@@ -8,6 +9,8 @@ import "./HeroFeatured.css";
 
 export function HeroFeatured({ app }: { app: CatalogApp }) {
   const reduced = usePrefersReducedMotion();
+  const { canHover, fine } = usePointerModality();
+  const parallax = !reduced && canHover && fine;
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const smx = useSpring(mx, { stiffness: 80, damping: 20 });
@@ -22,7 +25,7 @@ export function HeroFeatured({ app }: { app: CatalogApp }) {
       className="hero"
       aria-labelledby="hero-title"
       onMouseMove={(e) => {
-        if (reduced) return;
+        if (!parallax) return;
         const rect = e.currentTarget.getBoundingClientRect();
         mx.set((e.clientX - rect.left) / rect.width);
         my.set((e.clientY - rect.top) / rect.height);
@@ -32,7 +35,7 @@ export function HeroFeatured({ app }: { app: CatalogApp }) {
       <motion.div
         className="hero__mesh"
         aria-hidden="true"
-        style={reduced ? undefined : { x: layerX, y: layerY }}
+        style={parallax ? { x: layerX, y: layerY } : undefined}
       />
 
       <motion.div
@@ -72,7 +75,7 @@ export function HeroFeatured({ app }: { app: CatalogApp }) {
       <motion.div
         className="hero__visual"
         aria-hidden="true"
-        style={reduced ? undefined : { x: visualX, y: visualY }}
+        style={parallax ? { x: visualX, y: visualY } : undefined}
         initial={reduced ? false : { opacity: 0, scale: 0.88 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : 0.1 }}

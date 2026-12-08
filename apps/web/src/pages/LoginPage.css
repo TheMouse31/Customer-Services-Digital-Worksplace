@@ -1,15 +1,17 @@
 .login-page {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(320px, 480px) 1fr;
+  grid-template-columns: minmax(min(100%, 320px), 480px) 1fr;
   z-index: 1;
+  overflow-x: clip;
 }
 
 .login-page__theme {
   position: absolute;
-  top: 1.1rem;
-  right: 1.1rem;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
   z-index: 3;
 }
 
@@ -20,9 +22,11 @@
   flex-direction: column;
   justify-content: center;
   gap: 1.6rem;
-  margin: 1.25rem;
-  padding: 2.4rem;
+  margin: max(1rem, env(safe-area-inset-top)) 1rem
+    max(1rem, env(safe-area-inset-bottom));
+  padding: 2rem;
   border-radius: var(--awp-radius-xl);
+  max-width: 100%;
 }
 
 .login-panel__brand p {
@@ -33,7 +37,7 @@
 .login-panel__title {
   margin: 0.9rem 0 0;
   font-family: var(--awp-font-display);
-  font-size: 2.6rem;
+  font-size: clamp(2rem, 6vw, 2.6rem);
   letter-spacing: -0.03em;
 }
 
@@ -55,6 +59,8 @@
   color: var(--awp-text);
   border-radius: var(--awp-radius-sm);
   padding: 0.75rem 0.85rem;
+  min-height: 44px;
+  font-size: 16px;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
@@ -69,6 +75,7 @@
 .login-form__submit {
   width: 100%;
   margin-top: 0.25rem;
+  min-height: 48px;
 }
 
 .login-form__error {
@@ -97,6 +104,8 @@
   display: grid;
   place-items: center;
   padding: 2rem;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .login-visual__frame {
@@ -156,13 +165,18 @@
   }
 
   .login-visual {
-    min-height: 220px;
+    min-height: 180px;
     order: -1;
     padding: 1rem 1rem 0;
   }
 
+  .login-visual__frame {
+    width: min(92%, 420px);
+    aspect-ratio: 16 / 9;
+  }
+
   .login-panel {
-    margin-top: 0;
+    margin-top: 0.5rem;
   }
 }
 

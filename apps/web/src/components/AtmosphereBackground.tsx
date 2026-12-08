@@ -1,11 +1,13 @@
 import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { usePointerModality } from "../hooks/usePointerModality";
 import "./AtmosphereBackground.css";
 
 /** CSS aurora + lightweight canvas particles / stylized aircraft trails. */
 export function AtmosphereBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReducedMotion();
+  const { lightweight } = usePointerModality();
 
   useEffect(() => {
     if (reduced) return;
@@ -17,7 +19,8 @@ export function AtmosphereBackground() {
     let raf = 0;
     let w = 0;
     let h = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap DPR on mobile for fill-rate
+    const dpr = Math.min(window.devicePixelRatio || 1, lightweight ? 1.25 : 2);
 
     type Particle = {
       x: number;
@@ -36,19 +39,21 @@ export function AtmosphereBackground() {
       h = window.innerHeight;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(70, Math.floor((w * h) / 22000));
+      const density = lightweight ? 48000 : 22000;
+      const max = lightweight ? 28 : 70;
+      const count = Math.min(max, Math.floor((w * h) / density));
       particles = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.25 - 0.05,
+        vx: (Math.random() - 0.5) * (lightweight ? 0.2 : 0.35),
+        vy: (Math.random() - 0.5) * (lightweight ? 0.15 : 0.25) - 0.05,
         r: Math.random() * 1.8 + 0.4,
         a: Math.random() * 0.45 + 0.15,
-        kind: i % 11 === 0 ? "plane" : "dot",
+        kind: !lightweight && i % 11 === 0 ? "plane" : "dot",
       }));
     };
 
@@ -98,13 +103,18 @@ export function AtmosphereBackground() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-  }, [reduced]);
+  }, [reduced, lightweight]);
 
   return (
-    <div className="atmosphere" aria-hidden="true">
+    <div
+      className={`atmosphere ${lightweight ? "atmosphere--lite" : ""}`}
+      aria-hidden="true"
+    >
       <div className="atmosphere__aurora atmosphere__aurora--a" />
       <div className="atmosphere__aurora atmosphere__aurora--b" />
-      <div className="atmosphere__aurora atmosphere__aurora--c" />
+      {!lightweight && (
+        <div className="atmosphere__aurora atmosphere__aurora--c" />
+      )}
       <div className="atmosphere__grain" />
       {!reduced && <canvas ref={canvasRef} className="atmosphere__canvas" />}
     </div>

@@ -1,7 +1,8 @@
 .app-rail {
   display: grid;
   gap: 0.95rem;
-  padding: 0 1.25rem;
+  padding: 0 max(1rem, env(safe-area-inset-right)) 0
+    max(1rem, env(safe-area-inset-left));
 }
 
 .app-rail__header {
@@ -24,8 +25,10 @@
 }
 
 .app-rail__nav {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
   border-radius: 999px;
   border: 1px solid var(--awp-border);
   background: var(--awp-bg-glass);
@@ -34,6 +37,8 @@
   cursor: pointer;
   font-size: 1.25rem;
   line-height: 1;
+  display: inline-grid;
+  place-items: center;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -50,11 +55,14 @@
   display: flex;
   gap: 1.1rem;
   overflow-x: auto;
+  overflow-y: hidden;
   padding: 0.85rem 0.15rem 1.1rem;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  perspective: 1200px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
 }
 
 .app-rail__scroller::-webkit-scrollbar {
@@ -64,4 +72,10 @@
 .app-rail__scroller::-webkit-scrollbar-thumb {
   background: rgba(0, 163, 224, 0.35);
   border-radius: 999px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-rail__scroller {
+    perspective: 1200px;
+  }
 }

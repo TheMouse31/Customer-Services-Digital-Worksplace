@@ -2,7 +2,8 @@
   display: grid;
   grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 0 1.25rem 1.25rem;
+  margin: 0 max(1rem, env(safe-area-inset-right)) 1.25rem
+    max(1rem, env(safe-area-inset-left));
   padding: 0.95rem;
   align-items: end;
   border-radius: var(--awp-radius-lg);
@@ -19,16 +20,19 @@
   font-size: 0.75rem;
   color: var(--awp-text-muted);
   font-weight: 600;
+  min-width: 0;
 }
 
 .filters input,
 .filters select {
   width: 100%;
+  min-height: 44px;
   border: 1px solid var(--awp-border);
   background: var(--awp-input-bg);
   color: var(--awp-text);
   border-radius: var(--awp-radius-sm);
-  padding: 0.6rem 0.75rem;
+  padding: 0.65rem 0.75rem;
+  font-size: 16px;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;

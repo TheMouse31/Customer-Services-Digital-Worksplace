@@ -2,13 +2,16 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
   border: 1px solid var(--awp-border);
   background: var(--awp-bg-glass);
   backdrop-filter: blur(12px);
   color: var(--awp-text);
   border-radius: 999px;
-  padding: 0.4rem 0.9rem 0.4rem 0.55rem;
+  padding: 0.55rem 1rem 0.55rem 0.65rem;
+  min-height: 48px;
+  height: 48px;
   cursor: pointer;
   overflow: hidden;
   transition:
@@ -22,6 +25,7 @@
   border-radius: 50%;
   background: radial-gradient(circle, #fff, var(--awp-blue-light));
   box-shadow: 0 0 12px rgba(0, 163, 224, 0.8);
+  flex-shrink: 0;
 }
 
 .theme-toggle:hover {
