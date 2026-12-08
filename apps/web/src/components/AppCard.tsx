@@ -7,6 +7,7 @@ import {
 } from "framer-motion";
 import type { CatalogApp } from "@airbus-workplace/shared";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { usePointerModality } from "../hooks/usePointerModality";
 import { StatusBadge } from "./StatusBadge";
 import "./AppCard.css";
 
@@ -18,6 +19,8 @@ export function AppCard({
   index?: number;
 }) {
   const reduced = usePrefersReducedMotion();
+  const { canHover, fine } = usePointerModality();
+  const fancy = !reduced && canHover && fine;
   const ref = useRef<HTMLAnchorElement>(null);
   const [expanded, setExpanded] = useState(false);
 
@@ -30,7 +33,7 @@ export function AppCard({
   const spotlight = useMotionTemplate`radial-gradient(420px circle at ${mx}px ${my}px, rgba(0,163,224,0.28), transparent 55%)`;
 
   const onMove = (e: React.MouseEvent) => {
-    if (reduced || !ref.current) return;
+    if (!fancy || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;
@@ -65,29 +68,29 @@ export function AppCard({
         ease: [0.22, 1, 0.36, 1],
       }}
       style={
-        reduced
-          ? undefined
-          : {
+        fancy
+          ? {
               rotateX: rx,
               rotateY: ry,
               transformPerspective: 900,
               transformStyle: "preserve-3d",
             }
+          : undefined
       }
       onMouseMove={onMove}
-      onMouseEnter={() => setExpanded(true)}
+      onMouseEnter={() => fancy && setExpanded(true)}
       onMouseLeave={onLeave}
       whileHover={
-        reduced
-          ? undefined
-          : {
+        fancy
+          ? {
               scale: 1.08,
               zIndex: 5,
               transition: { type: "spring", stiffness: 320, damping: 20 },
             }
+          : undefined
       }
     >
-      {!reduced && (
+      {fancy && (
         <motion.div
           className="app-card__spotlight"
           style={{ background: spotlight }}

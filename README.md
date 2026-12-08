@@ -95,8 +95,10 @@ docker compose up openldap
 - Héros plein écran (parallax + reveal lettre à lettre), cartes tilt 3D + spotlight, rails Netflix
 - Transitions de page Framer Motion, stagger, compteurs animés
 - Filtres : département, sous-département, tags, statut, recherche — état dans l'URL
-- `prefers-reduced-motion` (version simplifiée), responsive, contraste WCAG AA visé
+- `prefers-reduced-motion` (version simplifiée), contraste WCAG AA visé
+- Responsive tablette/smartphone : safe areas, cibles tactiles ≥ 44px, inputs 16px (pas de zoom iOS), overflow contenu contenu, dégradation tactile des effets hover (tilt/spotlight/curseur/magnétique), aurora/particules allégées
 - Logo placeholder à remplacer par l'asset officiel
+- Tests Playwright multi-viewports : iPhone 390×844, Android 360×740, iPad 820×1180 / paysage
 
 ## Docker Compose
 
