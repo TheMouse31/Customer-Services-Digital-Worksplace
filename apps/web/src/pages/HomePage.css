@@ -1,0 +1,24 @@
+.home-page main {
+  padding-bottom: 3rem;
+}
+
+.home-page__error {
+  margin: 1rem 1.5rem;
+  color: var(--awp-danger);
+}
+
+.home-page__count {
+  margin: 0 1.5rem 1rem;
+  color: var(--awp-text-muted);
+  font-size: 0.9rem;
+}
+
+.home-page__rails {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.home-page__empty {
+  margin: 2rem 1.5rem;
+  color: var(--awp-text-muted);
+}

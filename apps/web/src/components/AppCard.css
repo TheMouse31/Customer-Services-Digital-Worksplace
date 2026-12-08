@@ -1,0 +1,109 @@
+.app-card {
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+  background: var(--awp-card-bg);
+  border: 1px solid var(--awp-border);
+  border-radius: var(--awp-radius-md);
+  overflow: hidden;
+  color: inherit;
+  scroll-snap-align: start;
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: 0 1px 0 rgba(0, 32, 91, 0.04);
+}
+
+.app-card:hover,
+.app-card:focus-visible {
+  border-color: color-mix(in srgb, var(--awp-blue-light) 55%, var(--awp-border));
+  box-shadow: var(--awp-shadow);
+}
+
+.app-card__media {
+  height: 112px;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      color-mix(in srgb, var(--awp-blue-light) 35%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(160deg, var(--awp-blue) 0%, var(--awp-blue-mid) 100%);
+  display: grid;
+  place-items: center;
+}
+
+.app-card__logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.app-card__fallback {
+  font-family: var(--awp-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.04em;
+}
+
+.app-card__body {
+  padding: 0.85rem 0.95rem 1rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.app-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.app-card__owner {
+  font-size: 0.75rem;
+  color: var(--awp-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.app-card__desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--awp-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.55em;
+}
+
+.app-card__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+}
+
+.app-card__tags li {
+  font-size: 0.72rem;
+  color: var(--awp-blue-light);
+  border: 1px solid color-mix(in srgb, var(--awp-blue-light) 35%, transparent);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .app-card {
+    flex-basis: 78vw;
+  }
+}

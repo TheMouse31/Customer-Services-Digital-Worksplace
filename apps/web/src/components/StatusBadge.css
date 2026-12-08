@@ -1,0 +1,30 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.status-badge--active {
+  background: color-mix(in srgb, var(--awp-success) 18%, transparent);
+  color: var(--awp-success);
+}
+
+.status-badge--beta {
+  background: color-mix(in srgb, var(--awp-beta) 18%, transparent);
+  color: var(--awp-beta);
+}
+
+.status-badge--deprecated {
+  background: color-mix(in srgb, var(--awp-danger) 18%, transparent);
+  color: var(--awp-danger);
+}
+
+.status-badge--maintenance {
+  background: color-mix(in srgb, var(--awp-warning) 18%, transparent);
+  color: var(--awp-warning);
+}

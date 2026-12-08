@@ -1,0 +1,23 @@
+{
+  "name": "airbus-workplace",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Airbus Customer Services Digital Workplace — Netflix-style app catalog",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:api": "npm run dev -w @airbus-workplace/api",
+    "dev:web": "npm run dev -w @airbus-workplace/web",
+    "build": "npm run build -w @airbus-workplace/shared && npm run build -w @airbus-workplace/api && npm run build -w @airbus-workplace/web",
+    "test": "npm run test -w @airbus-workplace/shared && npm run test -w @airbus-workplace/api && npm run test -w @airbus-workplace/web",
+    "test:e2e": "npm run test:e2e -w @airbus-workplace/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

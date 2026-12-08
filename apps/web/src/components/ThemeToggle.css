@@ -1,0 +1,13 @@
+.theme-toggle {
+  border: 1px solid var(--awp-border);
+  background: transparent;
+  color: var(--awp-text);
+  border-radius: var(--awp-radius-sm);
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--awp-blue-light);
+  color: var(--awp-blue-light);
+}
