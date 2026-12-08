@@ -1,0 +1,9 @@
+.letter-reveal {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.letter-reveal__char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}

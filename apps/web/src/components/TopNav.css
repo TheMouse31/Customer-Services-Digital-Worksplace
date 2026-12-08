@@ -1,15 +1,14 @@
 .topnav {
   position: sticky;
-  top: 0;
-  z-index: 20;
+  top: 0.75rem;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1.5rem;
-  background: var(--awp-nav-bg);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--awp-border);
+  margin: 0.75rem 1.25rem 0;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
 }
 
 .topnav__brand {
@@ -59,17 +58,26 @@
   border: 1px solid var(--awp-border);
   background: transparent;
   color: var(--awp-text);
-  border-radius: var(--awp-radius-sm);
-  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
   cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .topnav__logout:hover {
   border-color: var(--awp-danger);
   color: var(--awp-danger);
+  box-shadow: 0 0 20px rgba(243, 18, 96, 0.25);
 }
 
 @media (max-width: 640px) {
+  .topnav {
+    border-radius: var(--awp-radius-md);
+  }
+
   .topnav__user {
     display: none;
   }

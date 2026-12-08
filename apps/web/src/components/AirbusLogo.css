@@ -2,6 +2,7 @@
   display: inline-flex;
   align-items: center;
   color: var(--awp-blue-light);
+  filter: drop-shadow(0 0 12px rgba(0, 163, 224, 0.35));
 }
 
 .airbus-logo__svg {

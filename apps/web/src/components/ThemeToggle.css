@@ -1,13 +1,30 @@
 .theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   border: 1px solid var(--awp-border);
-  background: transparent;
+  background: var(--awp-bg-glass);
+  backdrop-filter: blur(12px);
   color: var(--awp-text);
-  border-radius: var(--awp-radius-sm);
-  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem 0.4rem 0.55rem;
   cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.theme-toggle__orb {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--awp-blue-light));
+  box-shadow: 0 0 12px rgba(0, 163, 224, 0.8);
 }
 
 .theme-toggle:hover {
   border-color: var(--awp-blue-light);
-  color: var(--awp-blue-light);
+  box-shadow: var(--awp-glow);
 }

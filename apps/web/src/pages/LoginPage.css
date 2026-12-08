@@ -1,42 +1,45 @@
 .login-page {
+  position: relative;
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(320px, 460px) 1fr;
-  background: var(--awp-bg);
+  grid-template-columns: minmax(320px, 480px) 1fr;
+  z-index: 1;
 }
 
 .login-page__theme {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
-  z-index: 2;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 3;
 }
 
 .login-panel {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1.5rem;
-  padding: 2.5rem;
-  background: var(--awp-bg-elevated);
-  border-right: 1px solid var(--awp-border);
-}
-
-.login-panel__brand h1 {
-  margin: 0.85rem 0 0.25rem;
-  font-family: var(--awp-font-display);
-  font-size: 2.2rem;
-  letter-spacing: -0.02em;
+  gap: 1.6rem;
+  margin: 1.25rem;
+  padding: 2.4rem;
+  border-radius: var(--awp-radius-xl);
 }
 
 .login-panel__brand p {
-  margin: 0;
+  margin: 0.35rem 0 0;
   color: var(--awp-text-muted);
+}
+
+.login-panel__title {
+  margin: 0.9rem 0 0;
+  font-family: var(--awp-font-display);
+  font-size: 2.6rem;
+  letter-spacing: -0.03em;
 }
 
 .login-form {
   display: grid;
-  gap: 0.9rem;
+  gap: 0.95rem;
 }
 
 .login-form label {
@@ -51,27 +54,21 @@
   background: var(--awp-input-bg);
   color: var(--awp-text);
   border-radius: var(--awp-radius-sm);
-  padding: 0.7rem 0.8rem;
+  padding: 0.75rem 0.85rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.login-form button {
-  margin-top: 0.35rem;
-  border: 0;
-  border-radius: var(--awp-radius-sm);
-  background: var(--awp-blue);
-  color: white;
-  padding: 0.8rem 1rem;
-  font-weight: 650;
-  cursor: pointer;
+.login-form input:focus {
+  outline: none;
+  border-color: var(--awp-blue-light);
+  box-shadow: 0 0 0 3px rgba(0, 163, 224, 0.2);
 }
 
-.login-form button:hover:not(:disabled) {
-  background: var(--awp-blue-mid);
-}
-
-.login-form button:disabled {
-  opacity: 0.7;
-  cursor: wait;
+.login-form__submit {
+  width: 100%;
+  margin-top: 0.25rem;
 }
 
 .login-form__error {
@@ -88,36 +85,69 @@
 
 .login-hint code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  background: var(--awp-gray-100);
-  color: var(--awp-blue);
-  padding: 0.05rem 0.3rem;
+  background: rgba(0, 163, 224, 0.12);
+  color: var(--awp-blue-light);
+  padding: 0.05rem 0.35rem;
   border-radius: 4px;
 }
 
-[data-theme="dark"] .login-hint code {
-  background: #1c2740;
-  color: var(--awp-blue-light);
-}
-
 .login-visual {
-  background:
-    radial-gradient(circle at 70% 25%, rgba(0, 163, 224, 0.35), transparent 40%),
-    var(--awp-bg-hero);
   position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
 }
 
-.login-visual::after {
-  content: "";
+.login-visual__frame {
+  position: relative;
+  width: min(78%, 560px);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--awp-radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)),
+    rgba(0, 32, 91, 0.25);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 0 80px rgba(0, 163, 224, 0.12),
+    0 0 80px rgba(0, 163, 224, 0.2);
+  overflow: hidden;
+  display: grid;
+  place-items: end start;
+  padding: 1.5rem;
+}
+
+.login-visual__beam {
   position: absolute;
-  inset: 12% 18%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px;
+  inset: -30% -10%;
   background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0.02)
+    115deg,
+    transparent 40%,
+    rgba(0, 163, 224, 0.35) 50%,
+    transparent 60%
   );
-  box-shadow: inset 0 0 80px rgba(0, 163, 224, 0.08);
+  animation: beam-sweep calc(5.5s * var(--awp-motion, 1) + 0.01s) ease-in-out
+    infinite;
+}
+
+.login-visual__caption {
+  position: relative;
+  margin: 0;
+  font-family: var(--awp-font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 24px rgba(0, 163, 224, 0.45);
+}
+
+@keyframes beam-sweep {
+  0% {
+    transform: translateX(-30%);
+  }
+  100% {
+    transform: translateX(30%);
+  }
 }
 
 @media (max-width: 860px) {
@@ -126,11 +156,18 @@
   }
 
   .login-visual {
-    min-height: 180px;
+    min-height: 220px;
     order: -1;
+    padding: 1rem 1rem 0;
   }
 
   .login-panel {
-    border-right: 0;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-visual__beam {
+    animation: none;
   }
 }

@@ -1,0 +1,38 @@
+.glow-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(
+    circle,
+    rgba(0, 163, 224, 0.95) 0%,
+    rgba(0, 163, 224, 0.15) 55%,
+    transparent 70%
+  );
+  box-shadow:
+    0 0 24px rgba(0, 163, 224, 0.65),
+    0 0 48px rgba(0, 163, 224, 0.25);
+  mix-blend-mode: screen;
+  transition:
+    width 0.2s var(--awp-ease-out),
+    height 0.2s var(--awp-ease-out),
+    margin 0.2s var(--awp-ease-out);
+  will-change: transform;
+}
+
+.glow-cursor--hot {
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-cursor {
+    display: none;
+  }
+}

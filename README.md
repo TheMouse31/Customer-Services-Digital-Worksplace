@@ -89,9 +89,13 @@ docker compose up openldap
 ## Interface
 
 - Charte Airbus : bleu `#00205B`, bleu clair `#00A3E0`, tokens CSS centralisés
-- Login animé, héros, rails par sous-département, cartes zoom/parallax
+- **Thème sombre natif par défaut** (indépendant du thème système), bascule clair/sombre persistée (`localStorage`)
+- Atmosphère : aurora animée, grain, particules canvas / silhouettes avions
+- Glassmorphism, glows néon, curseur lumineux, boutons magnétiques
+- Héros plein écran (parallax + reveal lettre à lettre), cartes tilt 3D + spotlight, rails Netflix
+- Transitions de page Framer Motion, stagger, compteurs animés
 - Filtres : département, sous-département, tags, statut, recherche — état dans l'URL
-- Thème clair/sombre, `prefers-reduced-motion`, responsive, contraste WCAG AA visé
+- `prefers-reduced-motion` (version simplifiée), responsive, contraste WCAG AA visé
 - Logo placeholder à remplacer par l'asset officiel
 
 ## Docker Compose

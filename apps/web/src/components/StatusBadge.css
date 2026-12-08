@@ -1,30 +1,37 @@
 .status-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  border: 1px solid transparent;
 }
 
 .status-badge--active {
-  background: color-mix(in srgb, var(--awp-success) 18%, transparent);
+  background: rgba(61, 214, 140, 0.14);
   color: var(--awp-success);
+  border-color: rgba(61, 214, 140, 0.3);
+  box-shadow: 0 0 16px rgba(61, 214, 140, 0.2);
 }
 
 .status-badge--beta {
-  background: color-mix(in srgb, var(--awp-beta) 18%, transparent);
+  background: rgba(0, 163, 224, 0.14);
   color: var(--awp-beta);
+  border-color: rgba(0, 163, 224, 0.35);
+  box-shadow: 0 0 16px rgba(0, 163, 224, 0.22);
 }
 
 .status-badge--deprecated {
-  background: color-mix(in srgb, var(--awp-danger) 18%, transparent);
+  background: rgba(243, 18, 96, 0.14);
   color: var(--awp-danger);
+  border-color: rgba(243, 18, 96, 0.3);
 }
 
 .status-badge--maintenance {
-  background: color-mix(in srgb, var(--awp-warning) 18%, transparent);
+  background: rgba(245, 165, 36, 0.14);
   color: var(--awp-warning);
+  border-color: rgba(245, 165, 36, 0.3);
 }

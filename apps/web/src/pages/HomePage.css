@@ -1,5 +1,7 @@
-.home-page main {
-  padding-bottom: 3rem;
+.home-page__main {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 3.5rem;
 }
 
 .home-page__error {
@@ -8,14 +10,16 @@
 }
 
 .home-page__count {
-  margin: 0 1.5rem 1rem;
+  margin: 0 1.5rem 1.1rem;
   color: var(--awp-text-muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .home-page__rails {
   display: grid;
-  gap: 1.75rem;
+  gap: 2rem;
 }
 
 .home-page__empty {
